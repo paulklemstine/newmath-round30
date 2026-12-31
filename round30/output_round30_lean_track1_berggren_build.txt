@@ -1,0 +1,10 @@
+ℹ [8029/8044] Replayed BerggrenZeta.FiniteProduct
+info: BerggrenZeta/FiniteProduct.lean:117:4: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [8042/8044] Built BerggrenZeta.DihedralForestD71 (36s)
+✔ [8043/8044] Built BerggrenZeta (10s)
+Build completed successfully (8044 jobs).

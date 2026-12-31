@@ -1,0 +1,315 @@
+==========================================================================================
+ROUND 30 / TRACK 4: S28 SPLITTING (H4A), WEIGHT-2 X0(11) FORM (H4B), E8/Leech GKP (H4C)
+==========================================================================================
+Python 3.12.3; numpy 2.5.2; numba 0.68.0; fpylll True; cypari2 True
+Seed base: 20261231.  /home/raver1975/lean is read-only and is never touched.
+
+==========================================================================================
+H4A: DEGREE-24 ZONAL HARMONIC ON E8 -> TWO-SHELL SPLITTING OF S_28(SL_2(Z))
+==========================================================================================
+[H4A-1] Gegenbauer C_24^(3)(t) from (1-2tz+z^2)^(-3): 13 nonzero coefficients
+   gamma_m (m descending): t^24:5452595200, t^22:-28940697600, t^20:66853011456, t^18:-88208834560, t^16:73347563520, t^14:-40007761920, t^12:14447247360, t^10:-3405422592, t^8:504092160, t^6:-43563520, t^4:1921920, t^2:-32760, t^0:91
+   C_24^(3)(1) = binom(24+5,5) = 118755 = C(29,5) = 118755
+   Exact symbolic Laplacian in (s=u.v, rho=v.v): Delta[f]=f_ss+4s f_sr+4rho f_rr+16 f_rho
+     f(s,rho)=rho^12 C_24^(3)(s/sqrt(rho)), |u|=1, dimension 8: Delta f == 0: True
+   (Hence every summand and every shell sum is harmonic; each shell is W(E8)-stable,
+    so P_24^(n) is W(E8)-invariant harmonic of degree 24; theta weight = 4+24 = 28.)
+
+   Definition (unnormalised sum over shell n of norm^2=2n, matching Rounds 28/29):
+     P_24^(n)(v) = sum_{r in shell n} ||v||^24 C_24^(3)( r.v / (sqrt(2n) ||v||) )
+   Expanded: P_24^(n)(v) = sum_{j=0}^{12} c_{24,j}^{(n)} Q(v)^j S_{24-2j}^{(n)}(v),
+     c_{24,j}^{(n)} = gamma_{24,j} / (2n)^{12-j},  Q(v)=v.v, S_m^(n)(v)=sum_{r in shell n}(r.v)^m.
+   shell n=1 coefficient row c_(24,j): 1331200, -14131200, 65286144, -172282880, 286513920, -312560640, 225738240, -106419456, 31505760, -5445440, 480480, -16380, 91
+     all integral: True
+   shell n=2 coefficient row c_(24,j): 325, -6900, 63756, -336490, 1119195, -2441880, 3527160, -3325608, 1969110, -680680, 120120, -8190, 91
+     all integral: True
+
+   |shell 1| = 240 (all norm^2=2: True)
+   |shell 2| = 2160 (all norm^2=4: True)
+   W(E8) orbit sizes under 8 simple reflections: root=240, 2e1=2160 (transitive: True)
+   Exact W-invariance at v=(1/3,2/3,...,8/3) under all 8 simple reflections: P_24^(1)=True, P_24^(2)=True
+
+[H4A-2] Exact shell enumeration n=1..10: counts match r_E8(n)=240*sigma_3(n): True
+   counts: 240, 2160, 6720, 17520, 30240, 60480, 82560, 140400, 181680, 272160
+   All c_1(n), c_2(n) integral: True
+   n | c_1(n) = sum_{shell n} P_24^(1) | c_2(n) = sum_{shell n} P_24^(2)
+    1 |                   245744271360 |                     -92937922560
+    2 |               -380673730805760 |                12483786798120960
+    3 |             -35800120578539520 |              2382784664869969920
+    4 |           18150352954148782080 |           -109037983614312775680
+    5 |          762588622781153280000 |           1528018427822584320000
+    6 |         9759885987307396792320 |         -21435995072921462046720
+    7 |       -16780918533285646172160 |          98789586796434483855360
+    8 |      -395526417626192412672000 |          92489103241161080832000
+    9 |        -5481098366346256711680 |       -3045440120420098908702720
+   10 |      6258763480361305374720000 |       23699463182672406958080000
+   Direct zonal-sum cross-checks at v1=e1+e2 and v2=2e1 (exact Fraction):
+     P_24^(1)(v1)==c_1(1)/240: True; P_24^(2)(v1)==c_2(1)/240: True
+     P_24^(1)(v2)==c_1(2)/2160: True; P_24^(2)(v2)==c_2(2)/2160: True
+
+[H4A-3] The 2x2 shell-sum matrix at (q^1,q^2):
+   M = [[245744271360, -380673730805760],
+        [-92937922560, 12483786798120960]]
+   det(M) = 3032440064803570723061760000
+   det(M) != 0: True  => the two theta series are linearly independent and span S_28.
+   Literal mean normalization (divide by 240, 2160): det(M)/518400 = 5849614322537752166400
+
+   Dimension formula: dim M_28 = floor(28/12)+1 = 3; dim S_28 = 2.
+   Basis: B1 = E4^4 * Delta, B2 = E4 * E6^2 * Delta (both have q^1 coefficient 1).
+
+   B1 first coefficients q^1..q^6: [1, 936, 331452, 53282368, 3468981150, 36142047072]
+   B2 first coefficients q^1..q^6: [1, -792, -324, 67590208, 3214619550, 38626945632]
+   Exact T2 matrix in basis (B1,B2): [[108936, 116424], [-108000, -117216]]
+     T2(B1) = 108936*B1 - 108000*B2, T2(B2) = 116424*B1 - 117216*B2 verified n<= 30: True
+     trace = -8280, det = -195250176, discriminant = 849559104 = 216^2 * 18209 = 849559104
+     eigenvalues lambda_+- = -8280/2 +- 216*sqrt(18209)/2 = -4140 +- 108*sqrt(18209)
+     18209 = 131 * 139 (squarefree=True, 18209 == 1 mod 4); sqrt(18209) ~ 134.940728
+   Unnormalised Hecke eigenforms: f28^+- = B1 + ((-1047 +- sqrt(18209))/1078) B2,
+     whose q^1 coefficient is (31 +- sqrt(18209))/1078.
+   Normalised eigenforms g28^+- (q^1 coefficient 1):
+     g28^+- = (1078 B1 + (-1047 +- sqrt(18209)) B2) / (31 +- sqrt(18209)).
+   a_1(g+) = (Fraction(1, 1), Fraction(0, 1)), a_2(g+) = (Fraction(-4140, 1), Fraction(108, 1)) (expected (-4140, 108))
+   a_3(g+) = (Fraction(-643140, 1), Fraction(20736, 1)), a_4(g+) = (Fraction(95311648, 1), Fraction(-894240, 1))
+   T2 eigencheck g28^+- for n<= 30: True; T3 eigencheck for n<= 20: True
+   Hecke multiplicativity a(mn)=a(m)a(n) for coprime m,n (1<=m,n<=6, mn<=36):
+     g28^+: coprime pairs tested=23, violations=0 []
+     g28^-: coprime pairs tested=23, violations=0 []
+   Prime-square Hecke relation a(p^2)=a(p)^2 - p^27:
+     g28^+: p in {2,3,5}, violations=0
+     g28^-: p in {2,3,5}, violations=0
+   Exact eigenform decomposition theta_i = A_i*g28^+ + B_i*g28^-, A_i=alpha_i+beta_i*sqrt(18209), B_i=alpha_i-beta_i*sqrt(18209):
+     P_24^(1): alpha=122872135680, beta=2947720151040/18209; exact n<= 10: True; alpha!=0,beta!=0: True
+     P_24^(2): alpha=-46468961280, beta=56013999068160/18209; exact n<= 10: True; alpha!=0,beta!=0: True
+     change-of-basis factor beta1*alpha2-alpha1*beta2 = -7019537187045302599680000/18209 != 0: True
+     => both eigenforms f28^+ and f28^- are isolated (span S_28).
+   PARI: mfdim(S_28) = 2, mffields = [y^2 - y - 4552], mfparams = [1, 28, 1, y^2 - y - 4552, t - 1]
+   PARI eigenform vs our g28^+: mismatches n<= 60: 0; vs g28^-: 59 (PARI y^2-y-4552, y=(1+sqrt(18209))/2)
+
+H4A VERDICT: CONFIRMED.  Two-shell zonal degree-24 harmonics on E8 span S_28(SL_2(Z))
+   (det M != 0) and isolate both Hecke eigenforms f28^+- over Q(sqrt(18209)), with
+   a_2 = -4140 +- 108 sqrt(18209); exact Hecke multiplicativity verified for q^1..q^6.
+
+==========================================================================================
+H4B: DEFINITE QUATERNION ALGEBRA B=(-1,-11) AND THE WEIGHT-2 FORM f11 = eta^2 eta(11)^2
+==========================================================================================
+[H4B-1] The quaternion algebra B = (-1,-11) over Q: i^2=-1, j^2=-11, k=ij, ji=-ij, k^2=-11
+   (a,b)_p Hilbert symbols (PARI hilbert):
+     hilbert(-1,-11,11)=-1, hilbert(-1,-11,2)=1, hilbert(-1,-11,0)=-1
+     product of symbols = 1 (=1); ramified places = {11, infty}
+   Direct Legendre check at p=11: (-1/11) = (-1)^((11-1)/2) = -1; at 2: (-1,-11)_2 = +1; definite at infty.
+
+[H4B-2] A maximal order O with Z-basis {1, i, (1+j)/2, (i+k)/2}
+   Trace form Tr(e_i e_j):
+     2 0 1 0
+     0 -2 0 -1
+     1 0 -5 0
+     0 -1 0 -6
+   det(Tr) = -121; |det(Tr)| = 121 = 11^2; reduced discriminant = sqrt(|det|) = 11 = disc(B)
+   => O is a maximal order (index 4 over the Lipschitz order Z[1,i,j,k]).
+   Norm form Gram matrix G_O (Q(x)=x^T G_O x):
+     1 0 1/2 0
+     0 1 0 1/2
+     1/2 0 3 0
+     0 1/2 0 3
+   det(G_O) = 121/16 = 121/16; explicit Q_O(x) = 1*x1^2 + 1*x2^2 + 3*x3^2 + 3*x4^2 + 1*x1*x3 + 1*x2*x4
+   Theta_O(q) = sum_{x in O} q^{N(x)}, first coeffs n=0..15: [1, 4, 4, 8, 20, 16, 32, 16, 36, 28, 40, 4, 64, 40, 64, 56]
+
+[H4B-3] Right ideals of reduced norm 2 (index 4 in O, containing 2O)
+   O/2O = M_2(F_2); the 35 two-dimensional F_2-subspaces of O/2O are tested for:
+     (a) right-ideal closure under x -> x*E_j;  (b) Q_O(x) even for all x in S (so Q_I=N/2 integral).
+   number of index-4 right ideals with N(x)/2 integral: 3
+     S = {0000, 0011, 1100, 1111}
+     S = {0000, 0110, 1011, 1101}
+     S = {0000, 0111, 1001, 1110}
+   For each ideal: HNF-style Z-basis B (det=4), Q_I(x)=N(x)/2=x^T A x:
+   --- ideal #0 ---
+     S = {0000, 0011, 1100, 1111}
+     basis rows: [[0, 0, 1, 1], [1, 1, 0, 0], [2, 0, 0, 0], [0, 0, 2, 0]], det=4
+     Q_I integer-valued on [-1,1]^4: True
+     A_I = [['3', '1/2', '1/2', '3'], ['1/2', '1', '1', '1/2'], ['1/2', '1', '2', '1'], ['3', '1/2', '1', '6']]
+     theta_I 1..15: [4, 4, 8, 20, 16, 32, 16, 36, 28, 40, 4, 64, 40, 64, 56]
+     theta_I == theta_O: True
+   --- ideal #1 ---
+     S = {0000, 0110, 1011, 1101}
+     basis rows: [[0, 1, 1, 0], [1, 0, 1, 1], [1, 1, 0, 1], [2, 0, 0, 0]], det=-4
+     Q_I integer-valued on [-1,1]^4: True
+     A_I = [['2', '2', '1', '1/2'], ['2', '4', '5/2', '3/2'], ['1', '5/2', '3', '1'], ['1/2', '3/2', '1', '2']]
+     theta_I 1..15: [0, 12, 12, 12, 12, 24, 24, 36, 36, 48, 0, 72, 24, 48, 60]
+     theta_I == theta_O: False
+   --- ideal #2 ---
+     S = {0000, 0111, 1001, 1110}
+     basis rows: [[0, 1, 1, 1], [1, 0, 0, 1], [1, 1, 1, 0], [0, 2, 0, 0]], det=4
+     Q_I integer-valued on [-1,1]^4: True
+     A_I = [['4', '2', '5/2', '3/2'], ['2', '2', '1', '1/2'], ['5/2', '1', '3', '1'], ['3/2', '1/2', '1', '2']]
+     theta_I 1..15: [0, 12, 12, 12, 12, 24, 24, 36, 36, 48, 0, 72, 24, 48, 60]
+     theta_I == theta_O: False
+   principal right ideals of norm 2: 1; nonprincipal: 2
+   all nonprincipal ideals have equal theta: True
+   => class number of O is 2 (one principal class, one nonprincipal class).
+   Explicit nonprincipal norm form Q_1: 2*x1^2 + 4*x2^2 + 3*x3^2 + 2*x4^2 + 4*x1*x2 + 2*x1*x3 + 1*x1*x4 + 5*x2*x3 + 3*x2*x4 + 2*x3*x4
+
+[H4B-4] Exact comparison with f11(tau) = eta(tau)^2 eta(11 tau)^2
+   f11 coefficients q^1..q^15: [1, -2, -1, 2, 1, 2, -2, 0, -2, -2, 1, -2, 4, 4, -1]
+   directive check q^1..q^7 = [1,-2,-1,2,1,2,-2]: True
+   ratios (Theta_O(n)-Theta_I(n))/f11(n) for 1<=n<=200: ['4']
+   Theta_O - Theta_I == 4 * f11 exactly for all 1<=n<=200: True
+   First difference coefficients n=1..15: [4, -8, -4, 8, 4, 8, -8, 0, -8, -8, 4, -8, 16, 16, -4]
+   Note: any theta series of an integral lattice has even coefficients for n>=1 (x <-> -x),
+   so no difference of two lattice theta series can equal f11 itself (odd coefficients);
+   the minimal possible multiple is 2*f11, and this quaternion-order difference gives 4*f11.
+
+   Weight-2 level-11 Eisenstein series E_2^(11) = (11 E_2(11z)-E_2(z))/10
+     = 1 + (12/5) sum_{n>=1} (sigma_1(n) - 11 sigma_1(n/11)) q^n:
+   Theta_O = E_2^(11) + (8/5) f11  exact n<= 200: True
+   Theta_I = E_2^(11) - (12/5) f11  exact n<= 200: True
+
+   PARI: mfdim(S_2(Gamma_0(11))) = 1, mfparams = [11, 2, 1, y, t - 1]
+   PARI mfcoefs(E11) vs our eta-product f11, n<= 200: mismatches = 0
+   Hecke multiplicativity f11(mn)=f11(m)f11(n), coprime pairs mn<=200: tested=601, violations=0
+   Prime-square relation for p^2<=200: a(p^2)=a(p)^2-p for p!=11, a(11^2)=a(11)^2: violations=0; a(11)=1, a(121)=1
+
+H4B VERDICT: CONFIRMED.  The maximal order O of B=(-1,-11) has class number 2; the
+   difference of the norm-form theta series of O and of the nonprincipal right ideal of
+   reduced norm 2 is exactly 4 * f11 for all n <= 200 (zero mismatches), with explicit
+   integer quadratic forms Q_0 = 1*x1^2 + 1*x2^2 + 3*x3^2 + 3*x4^2 + 1*x1*x3 + 1*x2*x4
+   and Q_1 = 2*x1^2 + 4*x2^2 + 3*x3^2 + 2*x4^2 + 4*x1*x2 + 2*x1*x3 + 1*x1*x4 + 5*x2*x3 + 3*x2*x4 + 2*x3*x4.
+
+==========================================================================================
+H4C: GKP VORONOI-CELL LOGICAL ERROR PROBABILITY (EXACT DECODERS, MONTE CARLO)
+==========================================================================================
+[H4C-1] Lattices (unit-covolume shapes L_unit, det Gram = 1):
+   Z2:         d=2,  det=1, min norm^2=1,    kissing=4 (exact: Z^2)
+   A2:         d=2,  det=1, min norm^2=2/sqrt(3)=1.154701, kissing=6 (basis len a=sqrt(2/sqrt(3))=1.074570)
+   D4_unit:   d=4,  det=1, min norm^2=sqrt(2)=1.414214, kissing=24 (=2^(-1/4) D4_root)
+   E8:         d=8,  det=1, min norm^2=2,    kissing=240 (standard even unimodular)
+   Leech:      d=24, det=1, min norm^2=4,    kissing=196560 (standard even unimodular)
+   Hurwitz H=D4*: d=4, det=1/2, min norm^2=1, kissing=24; H = 2^(-1/4) D4_unit.
+   Decoders: Z2 rounding; A2 exact 2x2 floor/ceil corner search; D4 exact parity
+   rounding; E8 = D8 union (D8+h) exact; Leech exact Fincke-Pohst enumeration on an
+   LLL-reduced basis of sqrt(8)*Lambda24 (integer basis, det=2^36), with Babai pre-check.
+   Two normalizations:
+     U (unit covolume): decode L_unit against N(0,sigma^2 I_d).
+     G (standard GKP logical lattice): decode sqrt(pi)*L_unit; equivalent to L_unit
+       with sigma_eff = sigma/sqrt(pi) (square GKP logical lattice sqrt(pi)*Z^2).
+     For D4 the exact symplectic-dual one-qubit logical lattice is Hurwitz H scaled by
+       sqrt(2*pi) = 2^(1/4) * (sqrt(pi)*D4_unit), i.e. sqrt(pi)*D4_root; reported as D4_H.
+
+[H4C-2] Exact decoder validation
+------------------------------------------------------------------------------------------
+   Leech integer basis: det = 68719476736 = 2^36: True; row norm^2 values = [32]
+   Lattice-shell validation of the Leech basis (exact enumeration up to norm^2=48):
+     norm^2=32 (Leech shell 2) count = 196560 (expected 196560): True
+     norm^2=48 (Leech shell 3) count = 16773120 (expected 16773120): True
+     validation pass time: 35.67s
+   Leech decoder vs shell-2 facet scan (||y||^2 in [8.5,11.8], N=300): mismatches = 0
+   Leech midpoint tests on shell-2 vectors (out->error, in->0): 50/50
+   Leech numba batch vs pure-Python exhaustive reference (N=60): mismatches = 0
+   Isometry H ~ (1/sqrt(2)) D4_root: exact Gram witness found: True; max|O O^T - I| = 4.44e-16
+   facet decoder mismatches at sigma=0.25 (N=200000): Z2=0, A2=0, D4=0, E8=0; Hurwitz-vs-D4_scaled=0
+   facet decoder mismatches at sigma=0.30 (N=200000): Z2=0, A2=0, D4=0, E8=0; Hurwitz-vs-D4_scaled=0
+   facet decoder mismatches at sigma=0.35 (N=200000): Z2=0, A2=0, D4=0, E8=0; Hurwitz-vs-D4_scaled=0
+   Z2 exact closed form P_L = 1 - erf(1/(2*sigma_eff*sqrt(2)))^2:
+     sigma_eff=0.25000 (U): 8.893025e-02; sigma_eff=0.14105 (G): 7.853469e-04
+     sigma_eff=0.30000 (U): 1.820257e-01; sigma_eff=0.16926 (G): 6.262022e-03
+     sigma_eff=0.35000 (U): 2.828069e-01; sigma_eff=0.19747 (G): 2.254925e-02
+
+[H4C-3] DIRECT MONTE CARLO, N=200000 per cell, CONVENTION U (unit covolume)
+------------------------------------------------------------------------------------------
+   lattice | sigma_eff | events | P_L | SE | Wilson95% | batches(4x50k) | maxdev/expSE | time_s
+   Z2        | 0.25000 |  18005 | 9.002500e-02 | 6.40e-04 | [8.88e-02,9.13e-02] | 8.9740e-02,8.9480e-02,8.9900e-02,9.0980e-02 | 0.75 | 0.0
+   A2        | 0.25000 |  16079 | 8.039500e-02 | 6.08e-04 | [7.92e-02,8.16e-02] | 7.9180e-02,8.0320e-02,8.0280e-02,8.1800e-02 | 1.16 | 0.2
+   D4_unit   | 0.25000 |  26521 | 1.326050e-01 | 7.58e-04 | [1.31e-01,1.34e-01] | 1.3364e-01,1.3392e-01,1.3016e-01,1.3270e-01 | 1.61 | 0.1
+   E8        | 0.25000 |  39617 | 1.980850e-01 | 8.91e-04 | [1.96e-01,2.00e-01] | 1.9734e-01,2.0000e-01,1.9742e-01,1.9758e-01 | 1.07 | 0.4
+   Leech     | 0.25000 |  66206 | 3.310300e-01 | 1.05e-03 | [3.29e-01,3.33e-01] | 3.2938e-01,3.3102e-01,3.3414e-01,3.2958e-01 | 1.48 | 58.5
+   Z2        | 0.30000 |  36311 | 1.815550e-01 | 8.62e-04 | [1.80e-01,1.83e-01] | 1.7914e-01,1.8358e-01,1.8104e-01,1.8246e-01 | 1.40 | 0.0
+   A2        | 0.30000 |  34565 | 1.728250e-01 | 8.45e-04 | [1.71e-01,1.74e-01] | 1.7142e-01,1.7372e-01,1.7104e-01,1.7512e-01 | 1.36 | 0.2
+   D4_unit   | 0.30000 |  59067 | 2.953350e-01 | 1.02e-03 | [2.93e-01,2.97e-01] | 2.9430e-01,2.9520e-01,2.9646e-01,2.9538e-01 | 0.55 | 0.0
+   E8        | 0.30000 |  92312 | 4.615600e-01 | 1.11e-03 | [4.59e-01,4.64e-01] | 4.5954e-01,4.5876e-01,4.6376e-01,4.6418e-01 | 1.26 | 0.2
+   Leech     | 0.30000 | 155951 | 7.797550e-01 | 9.27e-04 | [7.78e-01,7.82e-01] | 7.8538e-01,7.8030e-01,7.7924e-01,7.7410e-01 | 3.05 | 51.1
+   Z2        | 0.35000 |  56635 | 2.831750e-01 | 1.01e-03 | [2.81e-01,2.85e-01] | 2.8140e-01,2.8284e-01,2.8314e-01,2.8532e-01 | 1.06 | 0.0
+   A2        | 0.35000 |  54709 | 2.735450e-01 | 9.97e-04 | [2.72e-01,2.76e-01] | 2.7224e-01,2.7510e-01,2.7320e-01,2.7364e-01 | 0.78 | 0.3
+   D4_unit   | 0.35000 |  91616 | 4.580800e-01 | 1.11e-03 | [4.56e-01,4.60e-01] | 4.5868e-01,4.5622e-01,4.5896e-01,4.5846e-01 | 0.83 | 0.1
+   E8        | 0.35000 | 136537 | 6.826850e-01 | 1.04e-03 | [6.81e-01,6.85e-01] | 6.8504e-01,6.7942e-01,6.8096e-01,6.8532e-01 | 1.57 | 0.3
+   Leech     | 0.35000 | 191043 | 9.552150e-01 | 4.62e-04 | [9.54e-01,9.56e-01] | 9.5438e-01,9.5382e-01,9.5554e-01,9.5712e-01 | 2.06 | 29.7
+
+   Gain relative to square Z2 under convention U (10*log10(P_Z2/P_L), positive = suppression):
+   sigma | Z2 (dB / orders) | A2 (dB / orders) | D4_unit (dB / orders) | E8 (dB / orders) | Leech (dB / orders)
+   0.25 | ref | +0.49 dB / +0.05 | -1.68 dB / -0.17 | -3.42 dB / -0.34 | -5.66 dB / -0.57
+   0.30 | ref | +0.21 dB / +0.02 | -2.11 dB / -0.21 | -4.05 dB / -0.41 | -6.33 dB / -0.63
+   0.35 | ref | +0.15 dB / +0.02 | -2.09 dB / -0.21 | -3.82 dB / -0.38 | -5.28 dB / -0.53
+
+[H4C-3] DIRECT MONTE CARLO, N=200000 per cell, CONVENTION G (standard GKP logical lattice sqrt(pi)*L_unit)
+------------------------------------------------------------------------------------------
+   lattice | sigma_eff | events | P_L | SE | Wilson95% | batches(4x50k) | maxdev/expSE | time_s
+   Z2        | 0.14105 |    175 | 8.750000e-04 | 6.61e-05 | [7.55e-04,1.01e-03] | 9.2000e-04,7.6000e-04,8.0000e-04,1.0200e-03 | 1.10 | 0.0
+   A2        | 0.14105 |     87 | 4.350000e-04 | 4.66e-05 | [3.53e-04,5.36e-04] | 3.8000e-04,5.2000e-04,4.8000e-04,3.6000e-04 | 0.91 | 0.2
+   D4_unit   | 0.14105 |     64 | 3.200000e-04 | 4.00e-05 | [2.51e-04,4.09e-04] | 2.6000e-04,2.8000e-04,3.6000e-04,3.8000e-04 | 0.75 | 0.1
+   E8        | 0.14105 |      9 | 4.500000e-05 | 1.50e-05 | [2.37e-05,8.55e-05] | 2.0000e-05,4.0000e-05,8.0000e-05,4.0000e-05 | 1.17 | 0.2
+   Leech     | 0.14105 |      0 | 0.000000e+00 | 0.00e+00 | [0.00e+00,1.92e-05] | 0.0000e+00,0.0000e+00,0.0000e+00,0.0000e+00 | nan | 0.0
+   Z2        | 0.16926 |   1256 | 6.280000e-03 | 1.77e-04 | [5.94e-03,6.64e-03] | 6.7600e-03,6.2600e-03,5.6800e-03,6.4200e-03 | 1.70 | 0.0
+   A2        | 0.16926 |    884 | 4.420000e-03 | 1.48e-04 | [4.14e-03,4.72e-03] | 3.8600e-03,4.7800e-03,4.4600e-03,4.5800e-03 | 1.89 | 0.3
+   D4_unit   | 0.16926 |    967 | 4.835000e-03 | 1.55e-04 | [4.54e-03,5.15e-03] | 5.4800e-03,4.4200e-03,4.9200e-03,4.5200e-03 | 2.08 | 0.1
+   E8        | 0.16926 |    566 | 2.830000e-03 | 1.19e-04 | [2.61e-03,3.07e-03] | 2.7200e-03,2.7800e-03,2.9800e-03,2.8400e-03 | 0.63 | 0.4
+   Leech     | 0.16926 |     41 | 2.050000e-04 | 3.20e-05 | [1.51e-04,2.78e-04] | 3.2000e-04,1.4000e-04,1.4000e-04,2.2000e-04 | 1.80 | 1.7
+   Z2        | 0.19747 |   4544 | 2.272000e-02 | 3.33e-04 | [2.21e-02,2.34e-02] | 2.1640e-02,2.3200e-02,2.2520e-02,2.3520e-02 | 1.62 | 0.0
+   A2        | 0.19747 |   3480 | 1.740000e-02 | 2.92e-04 | [1.68e-02,1.80e-02] | 1.6780e-02,1.6960e-02,1.8320e-02,1.7540e-02 | 1.57 | 0.2
+   D4_unit   | 0.19747 |   4964 | 2.482000e-02 | 3.48e-04 | [2.41e-02,2.55e-02] | 2.5320e-02,2.3600e-02,2.5640e-02,2.4720e-02 | 1.75 | 0.1
+   E8        | 0.19747 |   5173 | 2.586500e-02 | 3.55e-04 | [2.52e-02,2.66e-02] | 2.5240e-02,2.6040e-02,2.6560e-02,2.5620e-02 | 0.98 | 0.2
+   Leech     | 0.19747 |   2670 | 1.335000e-02 | 2.57e-04 | [1.29e-02,1.39e-02] | 1.3600e-02,1.3240e-02,1.2400e-02,1.4160e-02 | 1.85 | 12.8
+
+   Gain relative to square Z2 under convention G (10*log10(P_Z2/P_L), positive = suppression):
+   sigma | Z2 (dB / orders) | A2 (dB / orders) | D4_unit (dB / orders) | E8 (dB / orders) | Leech (dB / orders)
+   0.25 | ref | +3.04 dB / +0.30 | +4.37 dB / +0.44 | +12.89 dB / +1.29 | >+16.59 dB / >+1.66 (0 events)
+   0.30 | ref | +1.53 dB / +0.15 | +1.14 dB / +0.11 | +3.46 dB / +0.35 | +14.86 dB / +1.49
+   0.35 | ref | +1.16 dB / +0.12 | -0.38 dB / -0.04 | -0.56 dB / -0.06 | +2.31 dB / +0.23
+
+   Supplementary D4 exact symplectic-dual one-qubit logical lattice (= sqrt(pi)*D4_root,
+   equivalent to Hurwitz H at physical noise sqrt(2*pi)):
+     sigma=0.25: sigma_eff=0.11861, events=2, P_L=1.000000e-05 +- 7.07e-06, gain=+19.42 dB / +1.94 orders
+     sigma=0.30: sigma_eff=0.14233, events=45, P_L=2.250000e-04 +- 3.35e-05, gain=+14.46 dB / +1.45 orders
+     sigma=0.35: sigma_eff=0.16605, events=708, P_L=3.540000e-03 +- 1.33e-04, gain=+8.07 dB / +0.81 orders
+
+[H4C-4] IMPORTANCE-SAMPLING REFINEMENT, CONVENTION G (proposal N(0,tau^2 I_d))
+------------------------------------------------------------------------------------------
+   Unbiased IS estimator p = mean(w_i * 1_error), w = (tau/sigma)^d exp(-||x||^2/2 (1/sigma^2 - 1/tau^2)).
+   Non-Leech N_IS=200000; Leech N_IS=100000.  Exact Z2 closed form shown for comparison.
+   sigma_phys | lattice | tau_eff | N | P_L(IS) | SE | ESS | raw_err | gain vs exact Z2 (dB) | time_s
+   0.25 | Z2        | 0.20 | 200000 | 8.0544e-04 | 1.37e-05 | 149339 | 0.0249 | -0.11 | 0.0
+   0.25 | A2        | 0.20 | 200000 | 4.1116e-04 | 7.76e-06 | 149570 | 0.0198 | +2.81 | 0.1
+   0.25 | D4_unit   | 0.20 | 200000 | 2.9388e-04 | 5.08e-06 | 111529 | 0.0282 | +4.27 | 0.0
+   0.25 | E8        | 0.20 | 200000 | 6.0881e-05 | 1.24e-06 | 62505 | 0.0302 | +11.11 | 0.2
+   0.25 | Leech     | 0.20 | 100000 | 1.1071e-07 | 8.18e-09 | 3358 | 0.0179 | +38.51 | 5.0
+   0.25 | D4_H      | 0.20 | 200000 | 6.2074e-06 | 1.43e-07 | 67077 | 0.0284 | +21.02 | 0.0
+
+   0.30 | Z2        | 0.22 | 200000 | 6.1726e-03 | 7.20e-05 | 166779 | 0.0452 | +0.06 | 0.0
+   0.30 | A2        | 0.22 | 200000 | 4.2722e-03 | 5.30e-05 | 166932 | 0.0385 | +1.66 | 0.2
+   0.30 | D4_unit   | 0.22 | 200000 | 4.7002e-03 | 4.90e-05 | 139018 | 0.0600 | +1.25 | 0.0
+   0.30 | E8        | 0.22 | 200000 | 2.8697e-03 | 2.83e-05 | 96458 | 0.0781 | +3.39 | 0.2
+   0.30 | Leech     | 0.22 | 100000 | 2.3364e-04 | 4.36e-06 | 11352 | 0.0858 | +14.28 | 15.7
+   0.30 | D4_H      | 0.22 | 200000 | 3.4426e-04 | 4.49e-06 | 87391 | 0.0614 | +12.60 | 0.1
+
+   0.35 | Z2        | 0.24 | 200000 | 2.2364e-02 | 1.93e-04 | 179229 | 0.0722 | +0.04 | 0.0
+   0.35 | A2        | 0.24 | 200000 | 1.7911e-02 | 1.62e-04 | 179124 | 0.0645 | +1.00 | 0.1
+   0.35 | D4_unit   | 0.24 | 200000 | 2.5148e-02 | 1.79e-04 | 160458 | 0.1067 | -0.47 | 0.1
+   0.35 | E8        | 0.24 | 200000 | 2.5673e-02 | 1.57e-04 | 128767 | 0.1530 | -0.56 | 0.3
+   0.35 | Leech     | 0.24 | 100000 | 1.3842e-02 | 1.11e-04 | 26770 | 0.2357 | +2.12 | 19.8
+   0.35 | D4_H      | 0.24 | 200000 | 3.6098e-03 | 3.16e-05 | 106076 | 0.1053 | +7.96 | 0.1
+
+   IS summary P_L and gain vs exact Z2:
+   sigma_phys | Z2 exact | A2 | D4_unit | D4_H | E8 | Leech
+   0.25 | 7.8535e-04 | 4.1116e-04 | 2.9388e-04 | 6.2074e-06 | 6.0881e-05 | 1.1071e-07
+   0.30 | 6.2620e-03 | 4.2722e-03 | 4.7002e-03 | 3.4426e-04 | 2.8697e-03 | 2.3364e-04
+   0.35 | 2.2549e-02 | 1.7911e-02 | 2.5148e-02 | 3.6098e-03 | 2.5673e-02 | 1.3842e-02
+
+H4C VERDICT: exact decoders validated; complete 200,000-sample direct MC tables are above.
+   Under convention U (equal covolume) only A2 suppresses errors at sigma=0.25; higher-dimensional
+   lattices have larger error probabilities at these sigmas because the Gaussian mass outside a
+   unit-volume Voronoi cell grows with dimension at fixed per-coordinate sigma.
+   Under convention G (standard square GKP logical cell sqrt(pi)*Z^2) all of A2, D4, E8, Leech
+   suppress errors at sigma=0.25 (Leech by orders of magnitude); the ordering crosses over as
+   sigma increases (at sigma=0.35 E8 and D4 are slightly worse than Z2 while A2 and Leech remain better).
+   The asymmetry and all exact numbers are reported without adjustment.
+
+==========================================================================================
+TOTAL RUNTIME: 279.06 s
+==========================================================================================

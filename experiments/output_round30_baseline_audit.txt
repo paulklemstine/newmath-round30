@@ -1,0 +1,284 @@
+
+==============================================================================
+A. SNAPSHOT, LEAN INVENTORY AND HYGIENE
+==============================================================================
+  [INFO] directive lines :: 80
+  [INFO] ERRATA lines :: 210
+  [PASS] PART I §6: all 16 BerggrenZeta modules exist :: missing=[]
+  [INFO] BerggrenZeta/*.lean currently on disk :: ['BoundaryCorrection', 'ClosedForm', 'CubicForestD23', 'Defs', 'DihedralForestD47', 'DihedralForestD71', 'E8HarmonicDelta', 'E8HarmonicTower', 'EulerProduct', 'FiniteProduct', 'InducedJumpMap', 'OrientedArea', 'ParabolicSubmonoid', 'PerronKernel', 'Summability', 'TreeZeta', 'TwinForestD5']
+  [INFO] modules not in the PART I list (concurrent Round-30 work) :: ['DihedralForestD71']
+  [PASS] PART I §6: all 8 Prove2meBridge modules exist :: missing=[]
+  [INFO] Definitions/*.lean count :: 12
+  [PASS] Definitions/ has 12 copied platform definition files :: 12 files
+  [PASS] No sorry/admit/native_decide token in the 16 BerggrenZeta modules :: hits=[]
+  [PASS] No sorry/admit/native_decide token in the 8 Prove2meBridge modules :: hits=[]
+  [PASS] BerggrenZeta.lean imports the 16 listed modules :: missing imports=[]
+  [INFO] Prove2meBridge.lean :: import Prove2meBridge.Basic
+  [INFO] Prove2meBridge/Basic.lean :: import Prove2meBridge.NewmathLinks
+  [PASS] Prove2meBridge.Basic imports NewmathLinks (root builds all 8 modules)
+  [PASS] ParabolicSubmonoid proves only Summable at 19/20
+  [PASS] ParabolicSubmonoid retains 49/50 bound
+  [PASS] No lower-bound / Hausdorff-dimension theorem in ParabolicSubmonoid :: matches=[]
+  [PASS] E8HarmonicDelta C8 is 11520t^8-16128t^6+6720t^4-840t^2+15
+  [PASS] E8HarmonicDelta proves P8ZonalShell_eq_103680
+  [PASS] E8HarmonicTower proves shellSum12_eq (1053696)
+  [PASS] InducedJumpMap has theorem MA_pow
+  [PASS] InducedJumpMap has theorem MC_pow
+  [PASS] InducedJumpMap has theorem MA_pow_modEq
+  [PASS] InducedJumpMap has theorem MC_pow_modEq
+  [PASS] InducedJumpMap has theorem deriv_gA_le
+  [PASS] InducedJumpMap has theorem deriv_gC_le
+  [INFO] Running lake build / check_axioms (snapshot may change if parallel agents edit lean/) ...
+  [PASS] berggren-zeta: 16 PART I modules elaborate (lake env lean BerggrenZeta.lean) exit 0 :: tail=[]
+  [INFO] full `lake build` in berggren-zeta (includes concurrent Track-1 files) :: exit=0, jobs=8044, error_lines=[]
+  [PASS] bz: HEAD scripts/check_axioms.lean exit 0, 79 declarations, standard axioms only :: exit=0, declarations=79, nonstandard=[]
+  [PASS] bz: no sorryAx/trustCompiler in baseline axiom output
+  [PASS] p2m: HEAD scripts/check_axioms.lean exit 0, 13 declarations, standard axioms only :: exit=0, declarations=13, nonstandard=[]
+  [PASS] p2m: no sorryAx/trustCompiler in baseline axiom output
+  [PASS] berggren-zeta: current scripts/check_axioms.lean (incl. concurrent Round-30 modules) exit 0, standard axioms only :: exit=0, declarations=108, nonstandard=[], tail=[' Quot.sound]']
+  [PASS] prove2me-bridge: lake build exit 0 :: jobs=8728
+  [INFO] second prove2me-bridge `lake build` (after concurrent edits) :: exit=0, jobs=8728
+  [PASS] prove2me-bridge: current scripts/check_axioms.lean exit 0, standard axioms only :: declarations=40, nonstandard=[]
+  [PASS] prove2me-bridge: no sorryAx/trustCompiler in axiom output
+  [PASS] ~/lean untouched (git status empty) :: ''
+  [INFO] experiments/*round30* at audit time :: ['output_round30_baseline_audit.txt', 'output_round30_cavity_ruelle_benchtop.txt', 'output_round30_leech24_rag_router.txt', 'output_round30_s28_gkp.txt', 'pythagorean_zeta_round30_s28_gkp.py', 'pythagorean_zeta_round30_weyl_bgs.py', 'round30_baseline_audit.py', 'round30_cavity_ruelle_benchtop.py', 'round30_cavity_ruelle_sweep.json', 'round30_leech24_rag_router.py']
+  [INFO] round30/ at audit time :: ['directive.md', 'lean-track1.md', 'output_round30_lean_track1_berggren_axioms.txt', 'output_round30_lean_track1_berggren_build.txt', 'output_round30_lean_track1_bridge_axioms.txt', 'output_round30_lean_track1_bridge_build.txt', 'track2-leech24-rag.md', 'track5-cavity-benchtop.md']
+  [INFO] git status --short (~/newmath) :: M ERRATA.md |  M experiments/berggren_n2_acoustic_tube.scad |  M lean/berggren-zeta/BerggrenZeta.lean |  M lean/berggren-zeta/README.md |  M lean/berggren-zeta/scripts/check_axioms.lean |  M lean/prove2me-bridge/Prove2meBridge/NewmathLinks.lean |  M lean/prove2me-bridge/README.md |  M lean/prove2me-bridge/scripts/check_axioms.lean | ?? experiments/measure_acoustic_tube.py | ?? experiments/output_round30_baseline_audit.txt | ?? experiments/output_round30_cavity_ruelle_benchtop.txt | ?? experiments/output_round30_leech24_rag_router.txt | ?? experiments/output_round30_s28_gkp.txt | ?? experiments/pythagorean_zeta_round30_s28_gkp.py | ?? experiments/pythagorean_zeta_round30_weyl_bgs.py | ?? experiments/round30_baseline_audit.py | ?? experiments/round30_cavity_ruelle_benchtop.py | ?? experiment
+
+==============================================================================
+B. CORE TREE, Z_T(2), PERRON, RATIONAL SCALE
+==============================================================================
+  [PASS] det M_A=+1, det M_B=-1, det M_C=+1 :: 1,-1,1
+  [PASS] N_A^2 = N_C^2 = 0
+  [PASS] M_A(2,1) = (3, 2) -> triple (5, 12, 13) :: pair=(3,2), triple=(5, 12, 13)
+  [PASS] M_B(2,1) = (5, 2) -> triple (21, 20, 29) :: pair=(5,2), triple=(21, 20, 29)
+  [PASS] M_C(2,1) = (4, 1) -> triple (15, 8, 17) :: pair=(4,1), triple=(15, 8, 17)
+  [INFO] Z_T(2) = 6G/pi^2 - 1/2 :: 0.05684030906615824443094597
+  [PASS] Z_T(2) = 0.056840309066... :: 0.0568403090661582
+  [FAIL] Directive §1 printed Z_T(2) ~ 0.05684015 :: FAILS: actual 0.056840309066..., |diff|=1.59066e-7
+  [PASS] Z_T(s) formula at s=2 equals 6G/pi^2-1/2 :: 0.056840309066158244431
+  [PASS] Res_{s=1} 4 zeta(s) L(s,chi_-4) = 4*(pi/4) = pi :: 3.14159265358979
+  [PASS] Perron kernel |(1/2 cos - t sin)/(1/4+t^2)| <= 4/(1+|t|) on grid :: max grid value=2.000000
+  [PASS] Z_{H^alpha}(s)=Z_H(alpha s) holds by definition
+
+==============================================================================
+C. CLASS-NUMBER FORMS D=5,23,31,47,71
+==============================================================================
+  [PASS] disc -20: 2 reduced primitive forms = directive list :: [(1, 0, 5), (2, 2, 3)]
+  [PASS] disc -23: 3 reduced primitive forms = directive list :: [(1, 1, 6), (2, -1, 3), (2, 1, 3)]
+  [PASS] disc -31: 3 reduced primitive forms = directive list :: [(1, 1, 8), (2, -1, 4), (2, 1, 4)]
+  [PASS] disc -47: 5 reduced primitive forms = directive list :: [(1, 1, 12), (2, -1, 6), (2, 1, 6), (3, -1, 4), (3, 1, 4)]
+  [PASS] disc -71: 7 reduced primitive forms = directive list :: [(1, 1, 18), (2, -1, 9), (2, 1, 9), (3, -1, 6), (3, 1, 6), (4, -3, 5), (4, 3, 5)]
+  [PASS] D=71: all seven forms have discriminant -71 :: [-71, -71, -71, -71, -71, -71, -71]
+  [PASS] D=71: all seven forms are reduced (|b|<=a<=c, sign convention)
+  [PASS] D=71: all seven forms are primitive
+  [PASS] D=71: class group Cl(-71) = C7 generated by [2,1,9] (order 7) :: powers=[(1, 1, 18), (2, 1, 9), (4, -3, 5), (3, 1, 6), (3, -1, 6), (4, 3, 5), (2, -1, 9), (1, 1, 18)]
+  [PASS] D=71: g^2=[4,-3,5], g^3=[3,1,6] (directive lists Q3=[3,1,6], Q4=[4,3,5])
+  [PASS] Heptagonal cancellation j=1: 1+2cos(2pi*j/7)+2cos(4pi*j/7)+2cos(6pi*j/7) = 0 :: 0.0
+  [PASS] Heptagonal cancellation j=2: 1+2cos(2pi*j/7)+2cos(4pi*j/7)+2cos(6pi*j/7) = 0 :: 4.59177e-41
+  [PASS] Heptagonal cancellation j=3: 1+2cos(2pi*j/7)+2cos(4pi*j/7)+2cos(6pi*j/7) = 0 :: -4.59177e-41
+  [PASS] D=71 class-order [Q2,Q4,Q3] weights: LMFDB traces match, 0 Hecke violations (p<=19) :: traces=[3, -1, -1, 2, -1, -2, 0, -2, 2, -2], violations=0
+  [PASS] D=71 directive list order [Q2,Q3,Q4] with ascending cos weights: trace matches but Hecke FAILS :: traces=[3, -1, -1, 2, -1, -2, 0, -2, 2, -2], violations=9
+  [PASS] Round29 Track3: Cl(-71)=C7, Gal(H/Q)=D7, one LMFDB orbit 71.1.b.a dim 3, field 3.3.49.1
+  [PASS] Round29 output explicitly flags Q3/Q4 ordering vs directive
+  [PASS] D=5: A_{chi_g}(1) = L(1,chi_-4)L(1,chi_5)/[(1-2^-1)(1+5^-1)zeta(2)] = 0.3425085525 :: 0.342508552527
+  [PASS] D=5: 2 A_{chi_g}(1) = 0.6850171051 :: 0.685017105054
+  [PASS] D=5: denominator 1-2^{-s} vanishes at s=2*pi*i/log2, other factors nonzero -> NOT entire :: 1-2^-s=4.62e-41, 1+5^-s=1.06141, zeta(2s)=3.12124
+  [PASS] disc -23: class weights 1+2*sum cos(2pi*j/h) = 0 :: -2.2959e-41
+  [PASS] disc -31: class weights 1+2*sum cos(2pi*j/h) = 0 :: -2.2959e-41
+  [PASS] disc -47: class weights 1+2*sum cos(2pi*j/h) = 0 :: -2.2959e-41
+  [FAIL] Directive §2 does not assert the D=5 class-labelled difference is 'entire; genus' :: FAILS: directive line 17 literally says '(entire; genus)'
+  [PASS] Directive §2 also adds the correct Round25 audit note for D=5
+
+==============================================================================
+D. DYNAMICS, DELTA_AC, SELBERG, RUELLE ATLAS JSON
+==============================================================================
+  [PASS] IFS matrix A has |det|=1 :: det=1, tr=2
+  [PASS] IFS matrix B has |det|=1 :: det=-1, tr=2
+  [PASS] IFS matrix C has |det|=1 :: det=1, tr=2
+  [PASS] g_C([0,1]) = [0.000000,0.333333] :: endpoints=[0, 0.333333]
+  [PASS] g_B([0,1]) = [0.333333,0.500000] :: endpoints=[0.500000, 0.333333]
+  [PASS] g_A([0,1]) = [0.500000,1.000000] :: endpoints=[0.500000, 1]
+  [PASS] k=1: max (g_A^k)' on [0,1/3] <= 9/25 and max (g_C^k)' on [1/2,1] <= 1/4 :: 0.360000, 0.250000
+  [PASS] k=2: max (g_A^k)' on [0,1/3] <= 9/25 and max (g_C^k)' on [1/2,1] <= 1/4 :: 0.183673, 0.111111
+  [PASS] k=5: max (g_A^k)' on [0,1/3] <= 9/25 and max (g_C^k)' on [1/2,1] <= 1/4 :: 0.053254, 0.027778
+  [PASS] k=10: max (g_A^k)' on [0,1/3] <= 9/25 and max (g_C^k)' on [1/2,1] <= 1/4 :: 0.017013, 0.008264
+  [INFO] round29_resonance_table delta_AC_fixed :: 0.8289509286538317
+  [INFO] delta_AC_by_N :: {"24": 0.8289509286538317, "32": 0.8289509286538317, "40": 0.8289509286538315}
+  [PASS] delta_AC = 0.8289509287 +/- 2e-9 (from JSON) :: 0.8289509286538317
+  [PASS] delta_AC agree across N=24,32,40 to <1e-15 :: [0.8289509286538317, 0.8289509286538317, 0.8289509286538315]
+  [FAIL] Directive §3 printed delta_AC ~ 0.703 matches actual :: FAILS: actual 0.8289509286538317 (+/-2e-9)
+  [PASS] Directive delta_AC ~ 0.703 is FALSE :: confirmed: 0.703 vs 0.8289509286538317
+  [PASS] Directive §3 says 'certified two-sided Lean Hausdorff dimension bracket delta_AC~0.703<1'
+  [PASS] Round29 Ruelle output: only upper bound delta_AC <= 19/20, neither lower bound nor 0.703
+  [PASS] JSON H2A_p1_roots has 29 entries (24 window roots + 5 near/beyond boundary) :: 29
+  [INFO] H2A_essential_gap :: 0.35551106701335694
+  [PASS] Round29 H2A window-limited essential gap = 0.355511067
+  [PASS] 24 roots inside Re in [0.25,0.72], Im in [0,30] :: 24
+  [PASS] All 24 nonleading roots have Re < 1/2 (meromorphic continuation region)
+  [PASS] JSON: all |s32-s40|<1e-6, strict <1e-8 across N=24,32,40 false
+  [PASS] JSON: principal family dominates; BGS not applicable
+  [INFO] H2B_family_roots :: list len=20; first={'p': 5, 'family': 'principal', 'rep_index': 3, 'dim': 6, 'N24': [0.62684404125, 0.07149720374], 'N32': [0.62684404125, 0.07149720374], 'N40': [0.62684404125, 0
+  [INFO] H2B principal Delta_p by p :: {5: 0.20210688740383165, 7: 0.2343148704538317, 11: 0.23574669404383164, 13: 0.22364766512786538}
+  [PASS] JSON principal Delta_p = [0.202106887, 0.234314870, 0.235746694, 0.223647665] :: {5: 0.20210688740383165, 7: 0.2343148704538317, 11: 0.23574669404383164, 13: 0.22364766512786538}
+  [PASS] JSON Delta_p stays above 0.2 for p=5,7,11,13 (finite-p numerical evidence only) :: min=0.202106887
+  [PASS] A, C are parabolic: det +1, tr 2 -> arccosh formula gives length 0
+  [PASS] B (det -1, tr 2): length 2 asinh(1) = 1.7627471740 :: 1.76274717404
+  [PASS] half the det+1 geodesic length of B^2 (tr 6) equals 2 asinh(|tr B|/2) :: tr(B^2)=6, acosh(3)=1.76274717404
+  [PASS] AB (det -1 = odd #B, tr 4): 2 asinh(2) = 2.8872709504 :: 2.88727095036
+  [PASS] AC (det +1 = even #B, tr 4): 2 arccosh(2) = 2.6339157938 :: 2.63391579385
+  [PASS] Naive det+1 formula on A (tr=2) gives 0; directive omits the |tr|>2 condition
+  [PASS] Directive states the Selberg parity rule verbatim (correct, omits hyperbolic exception)
+
+==============================================================================
+E. E8 HARMONIC, SHELL SUMS, S24, S28, LEECH
+==============================================================================
+  [PASS] C_k^(3) directive formula equals Gegenbauer(k,3,t) at k=8
+  [PASS] C_k^(3) directive formula equals Gegenbauer(k,3,t) at k=12
+  [PASS] C_k^(3) directive formula equals Gegenbauer(k,3,t) at k=14
+  [PASS] C_k^(3) directive formula equals Gegenbauer(k,3,t) at k=18
+  [PASS] C_k^(3) directive formula equals Gegenbauer(k,3,t) at k=20
+  [PASS] C_k^(3) directive formula equals Gegenbauer(k,3,t) at k=24
+  [PASS] C8^(3) = 11520t^8-16128t^6+6720t^4-840t^2+15 :: 11520*t**8 - 16128*t**6 + 6720*t**4 - 840*t**2 + 15
+  [PASS] C8(1)=1287, C8(1/2)=18, C8(0)=15
+  [PASS] C8 satisfies the Gegenbauer ODE (1-t^2)y'' - 7t y' + 112 y = 0 (lambda=3, k=8)
+  [PASS] E8 root system: 240 roots of norm^2 = 2
+  [PASS] E8 shell n=2: 2160 vectors of norm^2 = 4
+  [PASS] E8 root inner products with a root: (126,56,56,1,1) at (0,1,-1,2,-2) :: {2: 1, 0: 126, -2: 1, 1: 56, -1: 56}
+  [PASS] P8 zonal shell n=1 sum = 16*(2*1287+112*18+126*15) = 103680 :: 103680
+  [PASS] zonal bracket 2*C8(1)+112*C8(1/2)+126*C8(0) = 6480
+  [PASS] E8 shell sums k=8: c1(1),c1(2) match Round29 output :: 24883200, -597196800
+  [PASS] E8 shell sums k=8: c2 proportional to c1 (S_12 is 1-dimensional) :: c2(2)/c2(1)=-24 vs c1(2)/c1(1)=-24
+  [PASS] E8 shell sums k=12: c1(1),c1(2) match Round29 output :: 252887040, 54623600640
+  [PASS] E8 shell sums k=12: c2 proportional to c1 (S_16 is 1-dimensional) :: c2(2)/c2(1)=216 vs c1(2)/c1(1)=216
+  [PASS] E8 shell sums k=14: c1(1),c1(2) match Round29 output :: 729907200, -385391001600
+  [PASS] E8 shell sums k=14: c2 proportional to c1 (S_18 is 1-dimensional) :: c2(2)/c2(1)=-528 vs c1(2)/c1(1)=-528
+  [PASS] E8 shell sums k=18: c1(1),c1(2) match Round29 output :: 7514357760, -2164135034880
+  [PASS] E8 shell sums k=18: c2 proportional to c1 (S_22 is 1-dimensional) :: c2(2)/c2(1)=-288 vs c1(2)/c1(1)=-288
+  [PASS] E8 shell sums k=20: c1(1),c1(2) match Round29 output :: 30470307840, 10505567600640
+  [PASS] E8 shell sums k=20: c2(1),c2(2) match Round29 output :: 10259343360, 620151074242560
+  [INFO] k=24 shell sums c1(1),c1(2),c2(1),c2(2) = :: 245744271360, -380673730805760, -92937922560, 12483786798120960
+  [PASS] E8 k=24: two-shell coefficient matrix is nonsingular (spans a 2D space) :: det=3032440064803570723061760000
+  [PASS] Leech theta = E4^3 - 720 Delta: shell n=2 = 196560, n=3 = 16773120 :: 196560, 16773120
+  [PASS] Leech shell n=3 is 99.976% of 2^24 :: 99.975586%
+  [PASS] Leech theta has no q^1 term
+  [PASS] theta_E8 = E4: 240 roots, 2160 vectors of q-height 2
+  [PASS] dim S_k = 1,1,1,1,2,2 for k=12,16,18,22,24,28
+  [PASS] S24 T2 matrix on (E4^3 Delta, Delta^2) = [[696,1],[20736000,384]] :: [[696, 1], [20736000, 384]]
+  [PASS] S24 T2 discriminant = 24^2 * 144169; a2 = 540 +/- 12 sqrt(144169) :: tr=1080, det=-20468736
+  [PASS] S28 T2 matrix on (E4^4 Delta, E4 E6^2 Delta) = [[108936,116424],[-108000,-117216]] :: [[108936, 116424], [-108000, -117216]]
+  [PASS] S28 T2/T3 discriminants = square * 18209 (18209=131*139) -> Hecke field Q(sqrt(18209)) :: disc2=849559104, disc3=31318146809856
+  [PASS] S28 T2 eigenvalues = -4140 +/- 108 sqrt(18209)
+  [PASS] sqrt(18209) is irrational -> two conjugate irrational eigenforms
+
+==============================================================================
+F. ROUND29 APPLIED NUMBERS (CODEC, LATENCY, HYBRID, TMM)
+==============================================================================
+  [PASS] Track4 output contains: 85,900-byte codec tables :: 85900 bytes
+  [PASS] Track4 output contains: 402.55 MB int8 codebook :: 402.55 MB
+  [PASS] Track4 output contains: 4,686x smaller than int8 :: 4686x smaller
+  [PASS] Track4 output contains: 0 index mismatches over all indices :: index mismatches=0
+  [PASS] Track4 output contains: 50,000/50,000 exact roundtrips :: 50000/50000
+  [PASS] Track4 output contains: decode 0.0538 us/vec :: decode 0.0538 us/vec
+  [PASS] Track4 output contains: encode 0.0799 us/vec :: encode 0.0799 us/vec
+  [PASS] Track4 output contains: ideal codebook-size bound 0.050598 dB :: 0.050598 dB
+  [PASS] Track4 output contains: 1.041667 bpw explicit radial bit :: 1.041667 bpw
+  [PASS] Track4 output contains: 1.000686 bpw entropy-coded :: 1.000686 bpw
+  [PASS] Track4 output contains: E8 2-bit 10.4365 dB :: 10.4365
+  [PASS] Track4 output contains: D4 2-bit 9.8826 dB :: 9.8826
+  [PASS] Track4 output contains: scalar Lloyd-Max 9.3074 dB :: 9.3074
+  [PASS] 402,554,880 / 85,900 = 4686.32 -> '4,686x' arithmetic is correct :: 4686.320
+  [PASS] codec table bytes sum exactly to 85,900 (16384+3036+10304+16384+12144+27648)
+  [PASS] latency/rate consistency: 0.0538 us -> 18.59M/s, 0.0799 us -> 12.52M/s (16 threads, 1M vectors)
+  [PASS] hybrid gains: unweighted +0.0049; five Hessian +0.0018..+0.0047 dB :: [0.0049, 0.0039, 0.0043, 0.0018, 0.0047, 0.0021]
+  [PASS] all hybrid gains < +0.1 dB threshold -> H4B falsified :: [0.0049, 0.0039, 0.0043, 0.0018, 0.0047, 0.0021]
+  [PASS] Model A alpha=2: Leech3_pure 13.3836 > E8_2bit 12.9374 dB
+  [PASS] Model B alpha=2: E8_2bit 13.1936 > Leech3_pure 12.5996 dB (ranking crosses over)
+  [PASS] Round29 mandatory audit: 58/58 pass
+  [PASS] Round29 baseline audit: 148 passed, 1 failed (the Z_T(2)=0.05684015 value)
+  [PASS] Track5 output contains: lossless N=2 max|R+T-1| = 1.776e-15
+  [PASS] Track5 output contains: lossless N=3 max|R+T-1| = 1.510e-14
+  [PASS] Track5 output contains: 200-run +/-0.2 mm MC
+  [PASS] Track5 output contains: 2D cavity max decay gap 0.06847
+  [PASS] Track5 output contains: H5B no spectral gap at 0.281/0.457
+  [PASS] Track5 lossy passivity: max(R+T-1) = -7.107e-03 (N=2), -7.141e-03 (N=3)
+  [PASS] Round29 S24 determinant = 18788413914270840913920000
+  [PASS] Round29 output: PARI qfbclassno(-71)=7 and LMFDB 71.1.b.a
+  [PASS] Round29 output records 0 mismatches with PARI/LMFDB for D=71
+
+==============================================================================
+G. ROUND30 TRACK MATHEMATICAL FEASIBILITY CHECKS
+==============================================================================
+  [PASS] Maximal order O = Z + Zi + Z(1+j)/2 + Z(i+k)/2 of B=(-1,-11) is closed
+  [PASS] Maximal order discriminant = det(trace form) = 2^4 * det(Gram) = 11^2 = 121 :: Gram det=121/16, trace-form det=121
+  [PASS] Norm form on O is x^2+xz+3z^2 + y^2+yw+3w^2 (sum of two disc -11 binary forms) :: G=[[1, 0, 1/2, 0], [0, 1, 0, 1/2], [1/2, 0, 3, 0], [0, 1/2, 0, 3]]
+  [PASS] Brandt module dimension h(B_{11,infty}) = 2 -> ideal-class theta series span M2(Gamma0(11)) :: 2
+  [PASS] alpha = o1+o2+o3 has norm 6
+  [PASS] left ideal I = O*3 + O*alpha has lattice index 9 = 3^2 (ideal norm 3) :: 9
+  [PASS] f11 = eta^2 eta(11tau)^2 has q - 2q^2 - q^3 + 2q^4 + q^5 + 2q^6 - 2q^7 :: [1, -2, -1, 2, 1, 2, -2]
+  [PASS] f11 q^8 coefficient is 0, q^9 is -2 (directive writes '-2q^7-...')
+  [PASS] theta_O - theta_I (q^{N/3}) = 4*f11 for n<=12 :: [4, -8, -4, 8, 4, 8, -8, 0]
+  [PASS] Directive Track4 H4B says '4D quaternary/ternary quadratic form differences of level 11'
+  [INFO] Weight check: a ternary (3-variable) theta series has weight 3/2; weight 2 requires a quaternary (4-variable) form. The quaternion norm form is quaternary.
+  [PASS] Track2 H2A: 32/1.02 = 31.37x vs FP32 and 32/1.67 = 19.16x -> 31.3x / 19.2x :: 31.37, 19.16
+  [PASS] Track2 H2A: 24-bit shape per 24D = 1 bpw; 1 global FP16 scale in 768D -> 1+16/768 = 1.020833 bpw; per-24D FP16 scale -> 1+16/24 = 1.66667 bpw
+  [PASS] Track2 H2A alternative: a global FP32 scale would be 1.041667 bpw (30.7x), not 1.02 bpw
+  [PASS] Track5 H5A: branch-B interval [1/3,1/2] has width w_B = 1/6
+  [PASS] Track5: berggren_n2_acoustic_tube.scad has min_wall_thickness = 2.4 (Round29 version on disk at audit start had 2.0; modified concurrently)
+  [PASS] Track5: no openscad binary available (manifoldness/STL cannot be verified by rendering)
+  [PASS] Track3 H3A still writes 'Fractal Weyl beta ~ delta_AC ~ 0.703' although true delta_AC=0.82895
+  [PASS] ERRATA §8 says 2D fractal Weyl exponent would be 1+delta/2 or 1+delta, not delta (reconcile with Track3 beta~delta_AC)
+  [PASS] Round29 codec function present: def build_codec_tables
+  [PASS] Round29 codec function present: def encode_shell3
+  [PASS] Round29 codec function present: def decode_shell3
+  [PASS] Round29 codec function present: def check_all_indices
+  [PASS] Round29 codec function present: def encode_many
+  [PASS] Round29 codec function present: def decode_many
+  [PASS] Round29 script also has E8 codebook and Leech decoder (reusable for Track4 H4C)
+  [PASS] C_3: sum of every nontrivial character over the group = 0 (so sum chi(g)*R = 0 for any R, independent of forms)
+  [PASS] C_5: sum of every nontrivial character over the group = 0 (so sum chi(g)*R = 0 for any R, independent of forms)
+  [PASS] C_7: sum of every nontrivial character over the group = 0 (so sum chi(g)*R = 0 for any R, independent of forms)
+  [PASS] C_9: sum of every nontrivial character over the group = 0 (so sum chi(g)*R = 0 for any R, independent of forms)
+  [PASS] Track1 GenericPoleCancellation: real cosine combination stated for odd n only (n=2, D=5, is 1+(-1)^j = 0)
+  [PASS] Track1 GenericPoleCancellation: stated conclusion is pure character orthogonality (no form action enters)
+  [INFO] Round29 use of H4A/H4B = codec / hybrid shell2+3; Round30 Track4 reuses H4A/H4B for S28 / X0(11) -> naming collision in reports
+
+==============================================================================
+H. ROUND29 ARTIFACTS AND DIRECTIVE TEXT CROSS-CHECKS
+==============================================================================
+  [PASS] required reading exists: round29/SUMMARY.md
+  [PASS] required reading exists: round29/baseline-audit.md
+  [PASS] required reading exists: round29/track2-complex-ruelle.md
+  [PASS] required reading exists: round29/track3-e8-s24-d71.md
+  [PASS] required reading exists: round29/track4-turyn-hessian.md
+  [PASS] required reading exists: round29/track5-acoustic-2d.md
+  [PASS] required reading exists: round29/prove2me-mining.md
+  [PASS] required reading exists: round29/prove2me-lean-integration.md
+  [PASS] required reading exists: round29/prove2me-opportunities.md
+  [PASS] required reading exists: round28/SUMMARY.md
+  [PASS] required reading exists: round27/SUMMARY.md
+  [PASS] ERRATA contains: Z_T(2)=0.056840309066
+  [PASS] ERRATA contains: D=5 finite value 0.6850171051
+  [PASS] ERRATA contains: delta_AC 0.8289509287
+  [PASS] ERRATA contains: Lean upper bound 19/20
+  [PASS] ERRATA contains: Tunnell 2A=B
+  [PASS] ERRATA contains: Tunnell 2C=D
+  [PASS] ERRATA contains: corrected C8
+  [PASS] ERRATA contains: D=31 newform 31.1.b.a
+  [PASS] ERRATA contains: D=71 LMFDB 71.1.b.a
+  [PASS] ERRATA contains: Delta_ess 0.355511067
+  [PASS] ERRATA contains: codec 85,900 bytes
+  [PASS] ERRATA contains: hybrid +0.0049 dB
+  [PASS] ERRATA contains: section 9 Round 29
+  [PASS] Round30 directive mentions 'Tunnell criterion' without parity; ERRATA correction (2A=B odd / 2C=D even) still applies
+  [PASS] Directive §2 D=71 says 'three conjugate weight-1 D7 newforms'; correct is 3 embeddings of one orbit 71.1.b.a, Cl=C7, Gal(H/Q)=D7
+  [INFO] Round30 deliverable experiments/pythagorean_zeta_round30_weyl_bgs.py :: present
+  [INFO] Round30 deliverable experiments/pythagorean_zeta_round30_s28_gkp.py :: present
+  [INFO] Round30 deliverable experiments/round30_leech24_rag_router.py :: present
+  [INFO] Round30 deliverable experiments/round30_cavity_ruelle_benchtop.py :: present
+  [INFO] Round30 deliverable experiments/measure_acoustic_tube.py :: present
+
+==============================================================================
+SUMMARY: 217 passed, 3 failed; elapsed 412.8s
+FAILED: Directive §1 printed Z_T(2) ~ 0.05684015; Directive §2 does not assert the D=5 class-labelled difference is 'entire; genus'; Directive §3 printed delta_AC ~ 0.703 matches actual
+==============================================================================

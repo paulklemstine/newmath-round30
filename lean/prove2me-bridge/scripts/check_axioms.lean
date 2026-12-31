@@ -1,0 +1,43 @@
+import Prove2meBridge.NewmathLinks
+import Prove2meBridge.GenericPoleCancellation
+
+#print axioms BinaryQuadraticForm.formClasses_equiv_idealClasses
+#print axioms BinaryQuadraticForm.card_automorphs
+#print axioms BinaryQuadraticForm.existsUnique_reduced_and_finite
+#print axioms FractionalTorusHeatTrace.shortestNonzeroLength_pos_and_le
+#print axioms FractionalTorusHeatTrace.epsteinZeta_summable_and_bound
+#print axioms RationalLargeSieve.primitive_detector
+#print axioms NewmathBridge.gaussDedekind_D_neg20
+#print axioms NewmathBridge.gaussDedekind_D_neg23
+#print axioms NewmathBridge.reducedForms_D_neg20
+#print axioms NewmathBridge.reducedForms_D_neg23
+#print axioms NewmathBridge.mobius_coprime_detector_2_3
+#print axioms NewmathBridge.mobius_coprime_detector_2_4
+#print axioms NewmathBridge.epsteinZeta_stdLattice2_two_mul
+#print axioms NewmathBridge.e8Vec_linind
+#print axioms NewmathBridge.e8_root_norm_sq
+#print axioms NewmathBridge.e8_root_norm
+#print axioms NewmathBridge.E8_shortest_vec_dominance
+#print axioms NewmathBridge.normShellCount_eq_zero_of_lt_shortest
+#print axioms NewmathBridge.E8_root_exists
+#print axioms NewmathBridge.E8_epsteinZeta
+#print axioms NewmathBridge.gaussianPrimitiveCount_eq_mobiusSum
+#print axioms GenericPoleCancellation.character_sum_zero
+#print axioms GenericPoleCancellation.character_orthogonality
+#print axioms GenericPoleCancellation.cyclic_character_sum_zero
+#print axioms GenericPoleCancellation.cyclic_cos_sum_zero
+#print axioms GenericPoleCancellation.cos_range_sum_zero
+#print axioms GenericPoleCancellation.odd_cosine_combination
+#print axioms GenericPoleCancellation.model_character_orthogonality
+#print axioms GenericPoleCancellation.model_odd_cosine_pole_cancellation
+#print axioms GenericPoleCancellation.D5_character_pole_cancellation
+#print axioms GenericPoleCancellation.D23_character_pole_cancellation
+#print axioms GenericPoleCancellation.D31_character_pole_cancellation
+#print axioms GenericPoleCancellation.D47_character_pole_cancellation
+#print axioms GenericPoleCancellation.D71_character_pole_cancellation
+#print axioms GenericPoleCancellation.D5_cosine_pole_cancellation
+#print axioms GenericPoleCancellation.D23_cosine_pole_cancellation
+#print axioms GenericPoleCancellation.D31_cosine_pole_cancellation
+#print axioms GenericPoleCancellation.D47_cosine_pole_cancellation
+#print axioms GenericPoleCancellation.D71_cosine_pole_cancellation
+#print axioms GenericPoleCancellation.five_models_summary

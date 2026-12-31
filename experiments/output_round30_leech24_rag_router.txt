@@ -1,0 +1,221 @@
+==============================================================================
+ROUND 30 TRACK 2: uint24 LEECH-24 VECTOR-DB / RAG COMPRESSION (H2A) AND
+AUTOMATED MODEL A / MODEL B TRANSFORMER LAYER ROUTER (H2B)
+==============================================================================
+Python 3.12.3  numpy 2.5.2  numba 0.68.0
+numba threads = 16
+seeds: codec_parity=3001, rag_data=3002, rag_rht=3003, h2b_data=3004, h2b_rht=3005, h2b_val=3006
+quick mode = False
+
+[1] CODEC PARITY CHECK vs Round 29 uint24 Leech shell-3 codec
+  table words        dtype=uint32  shape=(4096,)        bytes= 16384 sha256=4742e1d6d0a3d744
+  table octad_m      dtype=int32   shape=(759,)         bytes=  3036 sha256=6b34bc3ad22297eb
+  table dodecad_m    dtype=int32   shape=(2576,)        bytes= 10304 sha256=ce460f35cf31c39d
+  table msg_to_oct   dtype=int16   shape=(4096,)        bytes=  8192 sha256=4c18251dea342056
+  table msg_to_dod   dtype=int16   shape=(4096,)        bytes=  8192 sha256=953e0a514a1aa76e
+  table triples      dtype=int16   shape=(2024, 3)      bytes= 12144 sha256=8c2ab5662914ce2c
+  table triple_rank  dtype=int16   shape=(13824,)       bytes= 27648 sha256=555e7fb5736986f3
+  codec tables total = 85900 bytes = 83.89 KB (expected 85900)
+  combined table SHA-256 = e7d3820defd865c667a3d1dd82c341e22980e5a3ca0984e74b9f872f7258558b
+  expected SHA-256       = e7d3820defd865c667a3d1dd82c341e22980e5a3ca0984e74b9f872f7258558b
+  table bytes exact match = True; table SHA-256 exact match = True
+  constants: N_SHELL3=16773120, OFF_B=3108864, OFF_C=8384512, OFF_D=8482816; class sizes A=3108864, B=5275648, C=98304, D=8290304; sum=16773120
+  Golay weight enumerator = {0: 1, 8: 759, 12: 2576, 16: 759, 24: 1}
+  1000 random shell-3 vectors: encode->decode exact = 1000/1000, decode->encode exact = 1000/1000, idx in range = 1000/1000, norm^2==48 = 1000/1000
+  1000-vector roundtrip mismatches = 0
+  exhaustive decode->encode over all 16773120 indices: index mismatches=0, norm^2!=48=0, time=10.076 s
+  CODEC PARITY PASS = True
+
+[2] H2A SYNTHETIC CLUSTERED ANISOTROPIC 768D EMBEDDINGS
+  generation: lam_i = i^(-1.0) / mean_j(j^(-1.0)), i=1..768 (mean lam = 1, sum = 768)
+  centers: 128 i.i.d. N(0, diag(lam)) * 1.0; point = center[cid] + N(0, diag(lam)) * 1.0; then L2-normalized
+  N_db=50000, N_queries=1000, d=768 = 32 blocks x 24, seed=3002
+  dataset built in 5.27 s; max | ||x|| - 1 |: DB=1.192e-07, QRY=1.192e-07
+  lambda_1=106.346795, lambda_768=0.138472, lambda_1/lambda_768=768.0, effective dim (sum lam)^2/sum lam^2 = 31.7299
+  block eigenvalue sums: block0=401.561, block16=6.439, block31=3.374, max/min=119.01
+  H24 Paley(q=23) orthogonality max|H H^T - I| = 3.331e-16
+  fixed shared per-block Rademacher signs (seed=3003), shape=(32, 24); RHT: x_rot = (x * s) H24^T per 24D block
+  stored RHT hidden: 1.61 s; inverse roundtrip max err (float32) = 1.389e-08
+  exact ground truth (float64 dot product, top-10) in 7.20 s; random-chance Recall@10 = 10/50000 = 0.000200
+  RHT-frame ground truth agreement with pre-RHT ground truth (100 queries): 1.000000 (overlap of top-10 sets)
+
+[3] H2A LEECH SHELL-3 ENCODING (Round-29 structured NN + uint24 codec)
+  Leech NN on 50000 DB vectors = 1,600,000 24D blocks: 367.02 s = 229.389 us/block = 4,359.4 blocks/s
+  Leech NN on 1000 query vectors = 32,000 blocks: 9.493 s = 105.3 queries/s (encode-only, includes no search)
+  uint24 encode 1,632,000 blocks: 0.269 s (6,074,828 blocks/s)
+  uint24 decode 1,632,000 blocks: 0.184 s = 0.1128 us/vec (8,868,760 vec/s)
+  decoded int8 vectors identical to encoder output: 1,632,000/1,632,000 (mismatches=0)
+  codec index range check: min=6, max=16773116 (valid [0,16773120))
+
+[4] H2A COMPRESSION SCHEMES: metrics on the 50,000-vector DB
+  Retrieval protocol: asymmetric distance <q_float, xhat_db> with float32 query
+  (query is NOT quantized for search; query Leech encode cost reported separately).
+  Recall@k = mean_q |Top_k(retrieved) cap Top_k(exact)| / k; Recall@1 = argmax match; chance R@10 = 0.000200.
+  Mean Cosine Error = mean over all DB vectors of (1 - cos(x_db, xhat_db)), evaluated in the post-RHT frame
+  (the block RHT is orthogonal, so cosine is identical to the original frame).
+  Compression ratio = 32 / bpw (vs FP32).
+  BQ_sign_1bit               bpw=1.000000 comp=  32.00x R@1=0.0710 R@10=0.2358 hit@10=0.3880 cosErr=0.40012 recCosErr=0.62592 MSE=0.80023 search=5.922s (169 q/s)
+  BQ_sign_global_fp16        bpw=1.020833 comp=  31.35x R@1=0.0220 R@10=0.0992 hit@10=0.1240 cosErr=0.40012 recCosErr=0.63969 MSE=0.63826 search=6.679s (150 q/s)
+  2-bit Lloyd-Max global scale search on 2000 vectors: s*=0.04690971 (theoretical 1/sqrt(768)=0.03608439, ratio=1.30000)
+  Scalar2_global             bpw=2.000000 comp=  16.00x R@1=0.0910 R@10=0.2664 hit@10=0.4250 cosErr=0.19281 recCosErr=0.48896 MSE=0.34745 search=5.461s (183 q/s)
+  Scalar2_per24_fp16         bpw=2.666667 comp=  12.00x R@1=0.2260 R@10=0.4468 hit@10=0.7170 cosErr=0.10314 recCosErr=0.36057 MSE=0.19542 search=8.228s (122 q/s)
+  Leech3_fixed_global        bpw=1.000000 comp=  32.00x R@1=0.0990 R@10=0.2581 hit@10=0.4220 cosErr=0.36652 recCosErr=0.61052 MSE=0.73304 search=6.240s (160 q/s)
+  Leech3_per24_fp16          bpw=1.666667 comp=  19.20x R@1=0.1520 R@10=0.3638 hit@10=0.5700 cosErr=0.14653 recCosErr=0.37139 MSE=0.27152 search=3.137s (319 q/s)
+  Leech3_global_fp16         bpw=1.020833 comp=  31.35x R@1=0.0200 R@10=0.1040 hit@10=0.1340 cosErr=0.36652 recCosErr=0.62502 MSE=0.59650 search=1.884s (531 q/s)
+
+  exact bit accounting:
+    1-bit BQ sign: 768 bits / 768 dims = 1.000000 bpw (32.00x vs FP32)
+    2-bit scalar global: 1536 bits / 768 = 2.000000 bpw (16.00x)
+    2-bit scalar per-24D FP16 scale: (1536+32*16)/768 = 2.666667 bpw (12.00x)
+    Leech3 index-only + 1 global FP16 scale per 768D vector: (768+16)/768 = 1.020833 bpw (31.35x vs FP32, 31.35x vs int8)
+    Leech3 index-only + per-24D FP16 scale: (768+32*16)/768 = 1.666667 bpw (19.20x vs FP32)
+    Leech3 fixed single global scale (no per-vector bits): 768/768 = 1.000000 bpw (32.00x)
+    codec tables: 85900 bytes = 83.89 KB shared once, not per vector
+
+[5] H2A SCALE-SHARING CROSSOVER: G consecutive 24D blocks share 1 FP16 scale
+  bpw(G) = 1 + 16/(24 G); G=1 is per-24D (1.6667), G=32 is one global scale/vector (1.0208)
+  G= 1 blocks/scale  bpw=1.666667  R@1=0.1520  R@10=0.3638  hit@10=0.5700
+  G= 2 blocks/scale  bpw=1.333333  R@1=0.1150  R@10=0.3027  hit@10=0.4650
+  G= 4 blocks/scale  bpw=1.166667  R@1=0.0740  R@10=0.2317  hit@10=0.3520
+  G= 8 blocks/scale  bpw=1.083333  R@1=0.0520  R@10=0.1769  hit@10=0.2650
+  G=16 blocks/scale  bpw=1.041667  R@1=0.0300  R@10=0.1358  hit@10=0.1850
+  G=32 blocks/scale  bpw=1.020833  R@1=0.0200  R@10=0.1040  hit@10=0.1340
+  global(G=32) versus per-24D(G=1): R@10 drop = +0.2598 absolute = +71.41% relative
+  >3% relative R@10 loss first occurs at G=2 (bpw=1.333333), R@10=0.3027, loss=16.79%
+
+[6] H2A FALSIFICATION VERDICTS
+  BQ_sign R@10 = 0.2358
+  Leech3_global_fp16 (1.0208 bpw) R@10 = 0.1040; delta vs BQ = -0.1318 absolute = -55.89% relative
+  Leech3_per24_fp16  (1.6667 bpw) R@10 = 0.3638; delta vs BQ = +0.1280 absolute = +54.28% relative
+  H2A-1 Leech > BQ +15% Recall@10: absolute (+0.15) = False; relative (+15%) = False
+  Leech3_global vs Leech3_per24 R@10: global - per24 = -0.2598; relative loss of global vs per24 = +71.41%
+  H2A-2 global loses >3% R@10 vs per-24D: True
+  H2A-3 Leech3_per24 (1.6667 bpw) >= Scalar2_global (2.0 bpw) R@10: True (Leech=0.3638, Scalar2=0.2664, delta=+0.0974)
+  H2A-4 Leech3_per24 (1.6667 bpw) >= Scalar2_per24 (2.6667 bpw) R@10: False (Leech=0.3638, Scalar2_per24=0.4468)
+
+[7] H2B AUTOMATED MODEL A / MODEL B LAYER ROUTER: SETUP
+  Synthetic 12-layer transformer suite; 24D weight blocks, block RHT H24 with
+  per-block Rademacher signs. Layer Hessian Q in the post-RHT frame; kappa_diag = max_i Q_ii / mean_i Q_ii.
+  Model A: original channel Hessian H_ch=diag(h), h_i=i^(-alpha)/mean; Q = H24 diag(h) H24^T; diag(Q)=1 -> kappa_diag=1 exactly.
+  Model B: post-RHT effective Hessian Q = diag(h), h_i=i^(-alpha)/mean; kappa_diag = max(h) = 24/sum_i i^(-alpha).
+  Quantizers:
+    Leech_fp16: 24D shell-3 exact Hessian-weighted NN (Round-29 scan), per-block FP16 gain = 1.666667 bpw
+    Leech_idx : same index with continuous oracle projection gain, no gain bits = 1.000000 bpw
+    E8_2bit   : Round-29 65,536-point E8 codebook (shells 0..5 + 8,655 balanced shell-6), 16 bits/8D = 2.000000 bpw
+  Weighted error = ||Q^{1/2}(X-Xhat)||_F^2 = ||H_W^{1/2}(W-What)||_F^2 with H_W = R^T Q R, R = H24 diag(signs).
+  N_H2B = 256 blocks per distinct Hessian setting; N_H2B_VAL = 128 validation blocks for E8 global scale; E8 grid = [0.8, 0.8500000000000001, 0.9, 0.9500000000000001, 1.0, 1.05, 1.1]
+  H2B RHT roundtrip max err = 1.776e-15
+
+[8] H2B CODEBOOK CONSTRUCTION (Round-29 functions)
+  shell-3 half codebook: (8386560, 24) float32, 805.1 MB, 5.11 s
+  shell-2 half codebook: (98280, 24)
+  E8 codebook: (65536, 8) float32, shells 0..5 + 8,655 balanced shell-6, build 0.80 s
+
+[9] H2B PER-LAYER EVALUATION (exact Hessian-weighted NN)
+
+  --- Model A, alpha=1.0: kappa_diag=1.000000, h_max/h_min=24.00, eig=[0.2648,6.3560], max|offdiag|=0.5504
+      Leech scan 12.72 s = 49688.1 us/block (includes JIT/precompute on first call); E8 scale s=1.0000 (5.95 s); codec mismatches=0/256
+      sig=6091.0957 err_L(fp16)=1099.5789 err_E8=486.5659 -> SQNR_L_fp16=7.4347 dB, SQNR_L_cont=7.4347 dB, SQNR_E8=10.9755 dB, delta(E8-L_fp16)=+3.5408 dB
+      unweighted SQNR_F: Leech_fp16=4.6698 dB, E8=10.1046 dB
+
+  --- Model A, alpha=2.0: kappa_diag=1.000000, h_max/h_min=576.00, eig=[0.0260,14.9614], max|offdiag|=0.9156
+      Leech scan 23.79 s = 92930.3 us/block (includes JIT/precompute on first call); E8 scale s=0.8500 (1.85 s); codec mismatches=0/256
+      sig=5929.2027 err_L(fp16)=283.7530 err_E8=296.4961 -> SQNR_L_fp16=13.2006 dB, SQNR_L_cont=13.2006 dB, SQNR_E8=13.0098 dB, delta(E8-L_fp16)=-0.1908 dB
+      unweighted SQNR_F: Leech_fp16=3.1301 dB, E8=8.4928 dB
+
+  --- Model B, alpha=0.5: kappa_diag=2.843834, h_max/h_min=4.90, eig=[0.5805,2.8438], max|offdiag|=0.0000
+      Leech scan 57.86 s = 226000.1 us/block (includes JIT/precompute on first call); E8 scale s=1.0000 (2.35 s); codec mismatches=0/256
+      sig=6131.1100 err_L(fp16)=1551.1629 err_E8=536.8287 -> SQNR_L_fp16=5.9688 dB, SQNR_L_cont=5.9688 dB, SQNR_E8=10.5770 dB, delta(E8-L_fp16)=+4.6082 dB
+      unweighted SQNR_F: Leech_fp16=5.3109 dB, E8=10.4956 dB
+
+  --- Model B, alpha=1.0: kappa_diag=6.356003, h_max/h_min=24.00, eig=[0.2648,6.3560], max|offdiag|=0.0000
+      Leech scan 54.05 s = 211140.5 us/block (includes JIT/precompute on first call); E8 scale s=1.0000 (1.99 s); codec mismatches=0/256
+      sig=6050.1627 err_L(fp16)=1121.1256 err_E8=487.4398 -> SQNR_L_fp16=7.3211 dB, SQNR_L_cont=7.3211 dB, SQNR_E8=10.9385 dB, delta(E8-L_fp16)=+3.6173 dB
+      unweighted SQNR_F: Leech_fp16=4.6911 dB, E8=10.3389 dB
+
+  --- Model B, alpha=1.5: kappa_diag=10.867915, h_max/h_min=117.58, eig=[0.0924,10.8679], max|offdiag|=0.0000
+      Leech scan 45.57 s = 178012.5 us/block (includes JIT/precompute on first call); E8 scale s=0.9500 (2.06 s); codec mismatches=0/256
+      sig=6003.5327 err_L(fp16)=661.2167 err_E8=389.7109 -> SQNR_L_fp16=9.5806 dB, SQNR_L_cont=9.5806 dB, SQNR_E8=11.8766 dB, delta(E8-L_fp16)=+2.2960 dB
+      unweighted SQNR_F: Leech_fp16=3.9655 dB, E8=10.1805 dB
+
+  --- Model B, alpha=2.0: kappa_diag=14.961442, h_max/h_min=576.00, eig=[0.0260,14.9614], max|offdiag|=0.0000
+      Leech scan 36.88 s = 144055.8 us/block (includes JIT/precompute on first call); E8 scale s=0.9500 (1.94 s); codec mismatches=0/256
+      sig=5999.9201 err_L(fp16)=345.4032 err_E8=299.9232 -> SQNR_L_fp16=12.3982 dB, SQNR_L_cont=12.3982 dB, SQNR_E8=13.0114 dB, delta(E8-L_fp16)=+0.6132 dB
+      unweighted SQNR_F: Leech_fp16=3.3200 dB, E8=10.0227 dB
+
+  --- Model B, alpha=2.5: kappa_diag=17.964189, h_max/h_min=2821.81, eig=[0.0064,17.9642], max|offdiag|=0.0000
+      Leech scan 32.26 s = 126020.5 us/block (includes JIT/precompute on first call); E8 scale s=0.9500 (1.98 s); codec mismatches=0/256
+      sig=6020.2234 err_L(fp16)=178.5245 err_E8=235.9074 -> SQNR_L_fp16=15.2791 dB, SQNR_L_cont=15.2792 dB, SQNR_E8=14.0687 dB, delta(E8-L_fp16)=-1.2104 dB
+      unweighted SQNR_F: Leech_fp16=2.8703 dB, E8=9.9211 dB
+
+  --- Model B, alpha=3.0: kappa_diag=19.979616, h_max/h_min=13824.00, eig=[0.0014,19.9796], max|offdiag|=0.0000
+      Leech scan 21.71 s = 84821.5 us/block (includes JIT/precompute on first call); E8 scale s=0.9000 (2.14 s); codec mismatches=0/256
+      sig=6046.4468 err_L(fp16)=97.2361 err_E8=183.3227 -> SQNR_L_fp16=17.9367 dB, SQNR_L_cont=17.9367 dB, SQNR_E8=15.1828 dB, delta(E8-L_fp16)=-2.7539 dB
+      unweighted SQNR_F: Leech_fp16=2.4289 dB, E8=9.5485 dB
+
+  H2B codec parity over all selected shell-3 directions: mismatches=0
+  original-frame check max relative diff between ||H_W^(1/2)(W-What)||^2 and ||Q^(1/2)(X-Xhat)||^2: 4.076e-14
+
+[10] H2B 12-LAYER TABLE (Model A = attention q/k/v/o + MLP gate/up; Model B = down_proj/residual)
+  layer                         M alpha    kappa  SQNR_L_idx  SQNR_L_16    SQNR_E8   E8-L16  route
+  layer0.self_attn.q_proj       A  2.00   1.0000     13.2006    13.2006    13.0098  -0.1908  Leech
+  layer1.self_attn.k_proj       A  2.00   1.0000     13.2006    13.2006    13.0098  -0.1908  Leech
+  layer2.self_attn.v_proj       A  2.00   1.0000     13.2006    13.2006    13.0098  -0.1908  Leech
+  layer3.self_attn.o_proj       A  2.00   1.0000     13.2006    13.2006    13.0098  -0.1908  Leech
+  layer4.mlp.gate_proj          A  2.00   1.0000     13.2006    13.2006    13.0098  -0.1908  Leech
+  layer5.mlp.up_proj            A  2.00   1.0000     13.2006    13.2006    13.0098  -0.1908  Leech
+  layer6.mlp.down_proj          B  0.50   2.8438      5.9688     5.9688    10.5770  +4.6082     E8
+  layer7.residual               B  1.00   6.3560      7.3211     7.3211    10.9385  +3.6173     E8
+  layer8.mlp.down_proj          B  1.50  10.8679      9.5806     9.5806    11.8766  +2.2960     E8
+  layer9.residual               B  2.00  14.9614     12.3982    12.3982    13.0114  +0.6132     E8
+  layer10.mlp.down_proj         B  2.50  17.9642     15.2792    15.2791    14.0687  -1.2104     E8
+  layer11.residual              B  3.00  19.9796     17.9367    17.9367    15.1828  -2.7539     E8
+
+  SENSITIVITY PROBE (not a layer): Model A alpha=1.0 -> kappa=1.0000, SQNR_L_fp16=7.4347 dB, SQNR_E8=10.9755 dB, delta(E8-L_fp16)=+3.5408 dB
+
+  AGGREGATE SQNR (sum err / sum sig over 12 layers; equal per-layer signal because trace(Q)=24)
+  pure Leech_fp16: bpw=1.666667, SQNR=11.0368 dB, err=5657.1867
+  pure E8_2bit   : bpw=2.000000, SQNR=12.6387 dB, err=3912.1093
+  oracle per-layer (min error) err=3692.1809, SQNR=12.8900 dB
+
+  THRESHOLD SWEEP: route to Leech iff kappa_diag <= tau else E8
+        tau  #Leech   bpw_eff    err_eff   SQNR_dB  chord_err  dominance_dB dominates
+        0.5       0  2.000000  3912.1093   12.6387  3912.1093       +0.0000     False
+          1       6  1.833333  3835.6506   12.7245  4784.6480       +0.9601      True
+          2       6  1.833333  3835.6506   12.7245  4784.6480       +0.9601      True
+    2.84383       7  1.805556  4849.9848   11.7055  4930.0711       +0.0711      True
+          4       7  1.805556  4849.9848   11.7055  4930.0711       +0.0711      True
+          6       7  1.805556  4849.9848   11.7055  4930.0711       +0.0711      True
+      6.356       8  1.777778  5483.6706   11.1721  5075.4942       -0.3359     False
+          8       8  1.777778  5483.6706   11.1721  5075.4942       -0.3359     False
+         10       8  1.777778  5483.6706   11.1721  5075.4942       -0.3359     False
+    10.8679       9  1.750000  5755.1764   10.9623  5220.9174       -0.4231     False
+         12       9  1.750000  5755.1764   10.9623  5220.9174       -0.4231     False
+    14.9614       9  1.750000  5755.1764   10.9623  5220.9174       -0.4231     False
+         17      10  1.722222  5800.6564   10.9281  5366.3405       -0.3380     False
+    17.9642      10  1.722222  5800.6564   10.9281  5366.3405       -0.3380     False
+         19      11  1.694444  5743.2734   10.9713  5511.7636       -0.1787     False
+    19.9796      11  1.694444  5743.2734   10.9713  5511.7636       -0.1787     False
+         25      12  1.666667  5657.1867   11.0368  5657.1867       -0.0000     False
+
+  Router at tau=2.0 (kappa<=tau -> Leech): #Leech layers=6/12, bpw_eff=1.833333, err_eff=3835.6506, SQNR=12.7245 dB
+  chord at bpw 1.833333: err=4784.6480, dominance=+0.9601 dB -> STRICTLY DOMINATES
+  H2B router strictly dominates pure Leech/pure E8 chord: True
+
+  SECONDARY ACCOUNTING: Leech index-only (1.0000 bpw, oracle continuous gain) vs E8 2.0 bpw
+  pure Leech_idx: bpw=1.000000, SQNR=11.0369 dB, err=5657.1838
+  router tau=2.0: bpw=1.500000, SQNR=12.7245 dB, err=3835.6490, chord_err=4784.6465, dominance=+0.9601 dB -> STRICTLY DOMINATES
+
+[11] FINAL SUMMARY
+  Codec parity: True (85900 B, sha256 match, 1000/1000 encode<->decode, exhaustive 0 mismatches)
+  H2A BQ_sign_1bit       : R@1=0.0710 R@10=0.2358 cosErr=0.40012 bpw=1.000000
+  H2A Leech3_global_fp16 : R@1=0.0200 R@10=0.1040 cosErr=0.36652 bpw=1.020833
+  H2A Leech3_per24_fp16  : R@1=0.1520 R@10=0.3638 cosErr=0.14653 bpw=1.666667
+  H2A Scalar2_global     : R@1=0.0910 R@10=0.2664 cosErr=0.19281 bpw=2.000000
+  H2A Scalar2_per24_fp16 : R@1=0.2260 R@10=0.4468 cosErr=0.10314 bpw=2.666667
+  H2A Leech(fixed global) : R@1=0.0990 R@10=0.2581 cosErr=0.36652 bpw=1.000000
+  H2A Leech(global) > BQ+15% R@10: abs=False, rel=False
+  H2A global-scale >3% loss vs per-24D: True (relative loss=+71.41%)
+  H2B router tau=2.0: bpw_eff=1.833333, SQNR=12.7245 dB, dominance=+0.9601 dB, strictly_dominates=True
+
+Total runtime: 962.15 s
